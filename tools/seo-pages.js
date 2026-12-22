@@ -359,12 +359,6 @@ var bbqHtml2 = page({
 // Google Apps Script web app that appends each response to the Guest Feedback sheet (tools/feedback-apps-script.gs)
 var FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwMIWGYqqI__ufUdqYLsh0deCnQnQ55noHWCMDJX5F5fmTy-6_J5tmpx5VDBg7S7EVu/exec';
 var feedbackUrl = SITE + '/feedback/';
-function scale(name, label, required) {
-  var words = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
-  return '<fieldset class="fs"><legend>' + label + (required ? '' : ' <i>optional</i>') + '</legend><div class="sc">' + words.map(function (w, i) {
-    return '<label><input type="radio" name="' + name + '" value="' + (i + 1) + '"' + (required ? ' required' : '') + '><span><b>' + (i + 1) + '</b><small>' + w + '</small></span></label>';
-  }).join('') + '</div></fieldset>';
-}
 var feedbackHtml = page({
   title: 'Guest Feedback | SOL Korean BBQ, Gulshan 2, Dhaka',
   description: 'Dined at SOL Korean BBQ? Tell us how your evening was. It takes about a minute and goes straight to our team.',
@@ -372,8 +366,6 @@ var feedbackHtml = page({
   active: 'feedback',
   schema: [RESTAURANT_REF, breadcrumb('Feedback', feedbackUrl)],
   body: fs.readFileSync(path.join(__dirname, 'feedback-body.html'), 'utf8')
-    .replace('__OVERALL__', function () { return scale('overall', 'Your visit overall', true); })
-    .replace('__SCALES__', function () { return scale('food', 'Food') + scale('service', 'Service') + scale('ambience', 'Ambience'); })
     .replace('__ENDPOINT__', function () { return FEEDBACK_ENDPOINT; })
 }).replace('content="index, follow"', 'content="noindex, follow"');
 
