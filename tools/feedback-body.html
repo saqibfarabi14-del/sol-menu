@@ -35,7 +35,7 @@ main{max-width:none;padding:0;position:relative}
 @media (max-height:640px){.st{justify-content:flex-start}.coals{margin-top:20px}.pk{margin-top:16px}.pk button{min-height:60px;line-height:60px;font-size:24px}}
 /* Details screen on phones: everything down to Send fits above the keyboard (about 340px) */
 @media (max-width:700px){
-body.dt .top{display:none}
+body.dt .top{display:none}body.dt #fb{min-height:100vh;min-height:100svh}
 body.dt .bar{height:40px}body.dt #bk{height:40px}
 body.dt .st.on{justify-content:flex-start;padding:2px 0 32px}
 body.dt .st.on h2{font-size:26px;line-height:32px}
@@ -88,7 +88,7 @@ body.dt .lk{margin-top:18px}
 
   /* ── steps ── */
   function go(n){
-    step=n;document.body.classList.toggle('dt',n===2);st.forEach(function(s,i){s.classList.toggle('on',i===n);});bars.forEach(function(b,i){b.classList.toggle('on',i<=n);});
+    step=n;document.body.classList.toggle('dt',n===2);size();st.forEach(function(s,i){s.classList.toggle('on',i===n);});bars.forEach(function(b,i){b.classList.toggle('on',i<=n);});
     $('bk').classList.toggle('on',n>0);window.scrollTo(0,0);
     if(n===2) $('f-n').focus({preventScroll:true}); else st[n].querySelector('h1,h2').focus({preventScroll:true});
     kick();
