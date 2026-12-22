@@ -144,7 +144,7 @@ function page(o) {
     '<p class="addr">' + esc(addressText) + '</p>' +
     '<p class="hrs">' + esc(hoursText) + '</p>' +
     '<p class="links"><a href="tel:' + phone + '">' + esc(phone) + '</a><a href="' + wa + '" rel="noopener">WhatsApp</a><a href="' + META.instagram + '" rel="noopener">Instagram</a><a href="' + META.facebook + '" rel="noopener">Facebook</a></p>' +
-    '<p class="links"><a href="/">Home</a><a href="/menu/">Menu</a><a href="/korean-bbq-dhaka/">Korean BBQ</a><a href="/#res">Reserve</a></p>' +
+    '<p class="links"><a href="/">Home</a><a href="/menu/">Menu</a><a href="/korean-bbq-dhaka/">Korean BBQ</a><a href="/#res">Reserve</a><a href="/feedback/">Feedback</a></p>' +
     '<p class="copy">© ' + new Date().getFullYear() + ' SOL · Korean BBQ · Ventura Mall, Gulshan 2, Dhaka</p></footer>\n' +
     '</body>\n</html>\n';
 }
@@ -355,6 +355,27 @@ var bbqHtml2 = page({
   body: bbqBody
 });
 
+// ── /feedback/ ──────────────────────────────────────────────────────────────
+// Google Apps Script web app that appends each response to the Guest Feedback sheet (tools/feedback-apps-script.gs)
+var FEEDBACK_ENDPOINT = '';
+var feedbackUrl = SITE + '/feedback/';
+function scale(name, label, required) {
+  var words = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+  return '<fieldset class="fs"><legend>' + label + (required ? '' : ' <i>optional</i>') + '</legend><div class="sc">' + words.map(function (w, i) {
+    return '<label><input type="radio" name="' + name + '" value="' + (i + 1) + '"' + (required ? ' required' : '') + '><span><b>' + (i + 1) + '</b><small>' + w + '</small></span></label>';
+  }).join('') + '</div></fieldset>';
+}
+var feedbackHtml = page({
+  title: 'Guest Feedback | SOL Korean BBQ, Gulshan 2, Dhaka',
+  description: 'Dined at SOL Korean BBQ? Tell us how your evening was. It takes about a minute and goes straight to our team.',
+  url: feedbackUrl,
+  active: 'feedback',
+  schema: [RESTAURANT_REF, breadcrumb('Feedback', feedbackUrl)],
+  body: fs.readFileSync(path.join(__dirname, 'feedback-body.html'), 'utf8')
+    .replace('__SCALES__', function () { return scale('overall', 'Your visit overall', true) + scale('food', 'Food') + scale('service', 'Service') + scale('ambience', 'Ambience'); })
+    .replace('__ENDPOINT__', function () { return FEEDBACK_ENDPOINT; })
+}).replace('content="index, follow"', 'content="noindex, follow"');
+
 // ── write ───────────────────────────────────────────────────────────────────
 function write(rel, content) {
   var p = path.join(ROOT, rel);
@@ -364,6 +385,7 @@ function write(rel, content) {
 }
 write('menu/index.html', menuHtml);
 write('korean-bbq-dhaka/index.html', bbqHtml2);
+write('feedback/index.html', feedbackHtml);
 
 var today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
