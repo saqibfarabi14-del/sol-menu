@@ -372,7 +372,8 @@ var feedbackHtml = page({
   active: 'feedback',
   schema: [RESTAURANT_REF, breadcrumb('Feedback', feedbackUrl)],
   body: fs.readFileSync(path.join(__dirname, 'feedback-body.html'), 'utf8')
-    .replace('__SCALES__', function () { return scale('overall', 'Your visit overall', true) + scale('food', 'Food') + scale('service', 'Service') + scale('ambience', 'Ambience'); })
+    .replace('__OVERALL__', function () { return scale('overall', 'Your visit overall', true); })
+    .replace('__SCALES__', function () { return scale('food', 'Food') + scale('service', 'Service') + scale('ambience', 'Ambience'); })
     .replace('__ENDPOINT__', function () { return FEEDBACK_ENDPOINT; })
 }).replace('content="index, follow"', 'content="noindex, follow"');
 
