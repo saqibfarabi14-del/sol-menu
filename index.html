@@ -916,6 +916,24 @@ footer{background:#000;border-top:1px solid rgba(184,149,88,.06);padding:64px 48
         <option value="23:00">11:00 PM</option>
         </select>
       </div>
+      <div class="ff full reveal"><label for="r-gs">Number of Guests</label>
+        <select id="r-gs" required>
+        <option value="" disabled selected>Select number of guests</option>
+        <option value="1">1 Guest</option>
+        <option value="2">2 Guests</option>
+        <option value="3">3 Guests</option>
+        <option value="4">4 Guests</option>
+        <option value="5">5 Guests</option>
+        <option value="6">6 Guests</option>
+        <option value="7">7 Guests</option>
+        <option value="8">8 Guests</option>
+        <option value="9">9 Guests</option>
+        <option value="10">10 Guests</option>
+        <option value="11">11 Guests</option>
+        <option value="12">12 Guests</option>
+        <option value="13+">13+ Guests (we will call to confirm)</option>
+        </select>
+      </div>
       <div class="ff full reveal"><label for="r-si">Special Instructions</label><textarea id="r-si" rows="3" placeholder="Dietary requirements, allergies, occasions, special requests…"></textarea></div>
       <div class="res-cta-row full reveal">
         <a href="tel:+8801332130070" class="res-call-btn">
@@ -2069,6 +2087,7 @@ function doSub(e){
   const ln  = (document.getElementById('r-ln')||{value:''}).value.trim();
   const dt  = (document.getElementById('r-dt')||{value:''}).value;
   const tm  = (document.getElementById('r-tm')||{value:''}).value;
+  const gs  = (document.getElementById('r-gs')||{value:''}).value;
   const si  = (document.getElementById('r-si')||{value:''}).value.trim();
   const phone = '+8801332130070';
   const dtFmt = dt ? new Date(dt).toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}) : '—';
@@ -2078,6 +2097,7 @@ function doSub(e){
 *Name:* ${fn} ${ln}
 *Date:* ${dtFmt}
 *Time:* ${tmFmt}
+*Guests:* ${gs||'—'}
 *Special Instructions:* ${si||'None'}
 
 _Sent via soldhaka.com_`;
