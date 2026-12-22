@@ -22,6 +22,7 @@
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html{background:#05060b;cursor:none;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;font-weight:300;color:var(--cream);overflow-x:hidden}
+button{font-family:inherit}
 
 /* ── GRAIN ── */
 #grain{position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.025;
@@ -415,8 +416,8 @@ footer{background:#000;border-top:1px solid rgba(184,149,88,.06);padding:64px 48
 .ft-socials a{color:var(--cm);cursor:none;transition:color .3s}
 .ft-socials a:hover{color:var(--brass)}
 .ft-socials svg{width:15px;height:15px}
-.ft-nav{display:flex;justify-content:center;gap:22px;margin-bottom:20px}
-.ft-nav a{font-size:8.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--cm);text-decoration:none;cursor:none;transition:color .3s}
+.ft-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;padding:0 20px;margin-bottom:20px}
+.ft-nav a{white-space:nowrap;font-size:8.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--cm);text-decoration:none;cursor:none;transition:color .3s}
 .ft-nav a:hover{color:var(--brass)}
 .ft-copy{font-size:8px;letter-spacing:.1em;color:rgba(240,230,211,.16)}
 .ft-print{margin-top:20px;display:inline-flex;align-items:center;background:none;border:1px solid rgba(184,149,88,.22);padding:8px 18px;font-family:'Inter',sans-serif;font-weight:300;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);cursor:none;opacity:.65;transition:opacity .3s,border-color .3s;position:relative;overflow:hidden}

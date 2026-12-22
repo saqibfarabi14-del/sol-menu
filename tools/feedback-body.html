@@ -9,40 +9,39 @@ main{max-width:none;padding:0;position:relative}
 .st{flex:1;display:none;flex-direction:column;justify-content:center;padding:12px 0 56px}.st.on{display:flex}
 .st>*{animation:up .7s cubic-bezier(.16,1,.3,1) both}.st>*:nth-child(2){animation-delay:.06s}.st>*:nth-child(3){animation-delay:.12s}.st>*:nth-child(4){animation-delay:.18s}.st>*:nth-child(n+5){animation-delay:.24s}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
-.st h1,.st h2,#fb-ok h2{font:200 clamp(34px,9.5vw,54px)/1.08 Fraunces,Georgia,serif;margin:0;text-align:center;outline:0;text-wrap:balance}
-.st .ko{display:block;text-align:center;font-size:14px;letter-spacing:.2em;margin-bottom:16px}
+.st h1,.st h2,#fb-ok h2{font:200 clamp(28px,7.8vw,40px)/1.15 Fraunces,Georgia,serif;letter-spacing:.02em;margin:0;text-align:center;outline:0;text-wrap:balance}
+.st .ko,#fb-ok .ko{display:block;text-align:center;font:200 13px/1.4 'Noto Serif KR',serif;letter-spacing:.16em;color:var(--brass);margin-top:10px}
 .coals{display:grid;grid-template-columns:repeat(5,1fr);margin:44px -8px 0;touch-action:pan-y}
 .coals button{height:112px;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:12px}
 .coals button:focus-visible,.pk button:focus-visible{outline:2px solid var(--cream);outline-offset:-2px}
-#wd{height:44px;text-align:center;font:italic 300 26px/44px Fraunces,Georgia,serif;color:var(--mute);transition:color .3s}#wd.lit{color:#e6c48c}
+#wd{height:44px;text-align:center;font:italic 300 17px/44px Fraunces,Georgia,serif;letter-spacing:.02em;color:var(--mute);transition:color .3s}#wd.lit{color:#e6c48c}
 .pk{margin-top:32px}
-.pk button{position:relative;display:block;width:100%;min-height:72px;padding:0;background:none;border:0;color:rgba(240,230,211,.82);font:300 27px/72px Fraunces,Georgia,serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s,opacity .4s,letter-spacing .6s cubic-bezier(.16,1,.3,1)}
+.pk button{position:relative;display:block;width:100%;min-height:58px;padding:0;background:none;border:0;color:rgba(240,230,211,.85);font:300 18px/58px Fraunces,Georgia,serif;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .3s,opacity .4s,letter-spacing .6s cubic-bezier(.16,1,.3,1)}
 .pk button+button:before{content:"";position:absolute;top:0;left:50%;width:120px;height:1px;margin-left:-60px;background:linear-gradient(90deg,transparent,rgba(184,149,88,.42),transparent)}
-@media(hover:hover){.pk button:hover{color:var(--cream)}}.pk.set button{opacity:.28}.pk.set button.on{opacity:1;color:#ecc98f;letter-spacing:.03em}
-.lk{align-self:center;margin-top:14px;min-height:44px;padding:0 16px;background:none;border:0;color:var(--mute);font:300 14px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
-.in{margin-top:26px}.in label{display:block;font-size:13px;color:var(--mute)}
-.in input,.in textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid rgba(184,149,88,.5);border-radius:0;color:var(--cream);font:300 24px/1.4 Fraunces,Georgia,serif;padding:6px 0 10px;outline:0;caret-color:#d1b077;color-scheme:dark}
-.in textarea{font-size:18px;resize:none}.in input:focus,.in textarea:focus{border-color:var(--cream);box-shadow:0 1px 0 var(--cream)}
+@media(hover:hover){.pk button:hover{color:var(--cream)}}.pk.set button{opacity:.28}.pk.set button.on{opacity:1;color:#ecc98f;letter-spacing:.05em}
+.lk{align-self:center;margin-top:14px;min-height:44px;padding:0 16px;background:none;border:0;color:var(--mute);font:300 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:none}.lk:hover{color:var(--cream)}
+.in{margin-top:26px}.in label{display:block;font:300 10px/1.4 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.in input,.in textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid rgba(184,149,88,.3);border-radius:0;color:var(--cream);font:300 16px/1.5 Fraunces,Georgia,serif;padding:6px 0 12px;outline:0;caret-color:#d1b077;color-scheme:dark}
+.in textarea{resize:none}.in input:focus,.in textarea:focus{border-color:var(--blt)}
 .in input::placeholder{color:rgba(240,230,211,.45)}.in input:-webkit-autofill{-webkit-text-fill-color:#f0e6d3;transition:background-color 99999s}
-.er{color:#eeb79a;font-size:14px;margin-top:8px}.er:empty{display:none}
-.ck{display:flex;gap:14px;align-items:center;margin-top:22px;min-height:44px;color:var(--mute);font-size:14px;line-height:1.45;cursor:pointer}
-.ck input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:1px solid var(--brass);flex-shrink:0;display:grid;place-items:center;cursor:pointer}
-.ck input:checked{background:var(--brass)}.ck input:checked:after{content:"";width:11px;height:6px;border:solid var(--ink);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}.ck input:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
-#go{margin-top:22px;width:100%;min-height:56px;background:var(--brass);border:0;color:var(--ink);font:400 16px Inter,sans-serif;cursor:pointer;transition:background .25s}#go:hover{background:var(--blt)}#go:disabled{opacity:.65;cursor:wait}
-.pv{text-align:center;font-size:13px;color:var(--mute);margin-top:14px}
+.er{color:#e3a894;font-size:12px;margin-top:8px}.er:empty{display:none}
+.ck{display:flex;gap:14px;align-items:center;margin-top:22px;min-height:44px;color:var(--mute);font-size:12px;line-height:1.5;cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1px solid rgba(184,149,88,.6);flex-shrink:0;display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--brass)}.ck input:checked:after{content:"";width:10px;height:5px;border:solid var(--ink);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}.ck input:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+#go{margin-top:22px;width:100%;min-height:50px;background:rgba(184,149,88,.06);border:1px solid rgba(184,149,88,.55);color:var(--cream);font:400 11px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s}#go:hover,#go:active{background:rgba(184,149,88,.18);border-color:var(--blt)}#go:disabled{opacity:.65;cursor:wait}
+.pv{text-align:center;font-size:11px;margin-top:10px}.pv a{color:var(--mute);text-decoration:none}
 .hp{position:absolute;left:-9999px}[hidden]{display:none!important}
-#fb-ok{justify-content:center;text-align:center;padding-bottom:90px}#fb-ok p{color:var(--mute);font-size:17px;margin:18px auto 0;max-width:34ch}.gr{display:block;width:100%;max-width:320px;margin:38px auto 0;background:var(--brass);color:var(--ink);font:400 16px/56px Inter,sans-serif}.gr:hover{background:var(--blt);color:var(--ink)}
-@media (max-height:640px){.st{justify-content:flex-start}.coals{margin-top:20px}.pk{margin-top:16px}.pk button{min-height:60px;line-height:60px;font-size:24px}}
+#fb-ok{justify-content:center;text-align:center;padding-bottom:90px}#fb-ok p{color:var(--mute);font-size:14px;line-height:1.75;margin:18px auto 0;max-width:34ch}.gr{display:block;width:100%;max-width:320px;margin:38px auto 0;background:rgba(184,149,88,.06);border:1px solid rgba(184,149,88,.55);color:var(--cream);font:400 11px/50px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase}.gr:hover,.gr:active{background:rgba(184,149,88,.18);border-color:var(--blt);color:var(--cream)}
+@media (max-height:640px){.st{justify-content:flex-start}.coals{margin-top:20px}.pk{margin-top:16px}.pk button{min-height:52px;line-height:52px}}
 /* Details screen on phones: everything down to Send fits above the keyboard (about 340px) */
 @media (max-width:700px){
 body.dt .top{display:none}body.dt #fb{min-height:100vh;min-height:100svh}
 body.dt .bar{height:40px}body.dt #bk{height:40px}
-body.dt .st.on{justify-content:flex-start;padding:2px 0 32px}
-body.dt .st.on h2{font-size:26px;line-height:32px}
-body.dt .in{margin-top:8px}body.dt .in label{font-size:12px;line-height:16px}
-body.dt .in input{font-size:20px;line-height:26px;padding:4px 0 6px}
-body.dt .er{margin-top:4px;font-size:13px;line-height:17px}
-body.dt .ck{margin-top:8px;min-height:44px;font-size:13px;line-height:1.35}
+body.dt .st.on{justify-content:flex-start;padding:4px 0 32px}
+body.dt .st.on h2{font-size:24px;line-height:32px}
+body.dt .in{margin-top:14px}body.dt .in input{padding:4px 0 8px}
+body.dt .er{margin-top:4px;line-height:16px}
+body.dt .ck{margin-top:8px;min-height:44px}
 body.dt #go{margin-top:8px;min-height:48px}
 body.dt .lk{margin-top:18px}
 }
@@ -52,8 +51,8 @@ body.dt .lk{margin-top:18px}
 <form id="fb" data-endpoint="__ENDPOINT__" novalidate>
 <div class="bar"><button type="button" id="bk" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><i class="on"></i><i></i><i></i></div>
 <section class="st on">
-<span class="ko" lang="ko">오늘 어떠셨나요?</span>
 <h1 tabindex="-1">How was your visit?</h1>
+<span class="ko" lang="ko">오늘 어떠셨나요?</span>
 <div class="coals" role="group" aria-label="Rate your visit">
 <button type="button" aria-label="1 of 5, Poor"></button><button type="button" aria-label="2 of 5, Fair"></button><button type="button" aria-label="3 of 5, Good"></button><button type="button" aria-label="4 of 5, Very good"></button><button type="button" aria-label="5 of 5, Excellent"></button>
 </div>
@@ -77,7 +76,7 @@ body.dt .lk{margin-top:18px}
 <div class="hp" aria-hidden="true"><label>Website<input id="f-w" tabindex="-1" autocomplete="off"></label></div>
 </section>
 </form>
-<section id="fb-ok" hidden><span class="ko" lang="ko" style="font-size:16px;letter-spacing:.2em;margin-bottom:16px">감사합니다</span><h2 tabindex="-1">Thank you</h2><p id="ty"></p><a class="gr" href="https://search.google.com/local/writereview?placeid=ChIJqflFJSnHVTcRVa_i-4oSCUU" target="_blank" rel="noopener">Review us on Google</a><a class="lk" style="line-height:44px" href="/">Back to SOL</a></section>
+<section id="fb-ok" hidden><h2 tabindex="-1">Thank you</h2><span class="ko" lang="ko">감사합니다</span><p id="ty"></p><a class="gr" href="https://search.google.com/local/writereview?placeid=ChIJqflFJSnHVTcRVa_i-4oSCUU" target="_blank" rel="noopener">Review us on Google</a><a class="lk" style="line-height:44px" href="/">Back to SOL</a></section>
 <noscript><p style="padding:20px;text-align:center">Please <a href="https://wa.me/8801332130070">send us your feedback on WhatsApp</a>.</p></noscript>
 <script>
 (function(){
@@ -131,7 +130,7 @@ body.dt .lk{margin-top:18px}
   f.addEventListener('submit',function(e){
     e.preventDefault();if(step!==2||$('go').disabled) return;
     var nm=$('f-n').value.trim(),ph=phone($('f-c').value);
-    var a=err('e-n',nm.length>1?'':'Please enter your name.',$('f-n')),b=err('e-c',ph?'':'Check the number: 01712345678, or + and country code.',$('f-c'));
+    var a=err('e-n',nm.length>1?'':'Please enter your name.',$('f-n')),b=err('e-c',ph?'':'Use 01712345678, or +44 7700 900123',$('f-c'));
     if(!a){$('f-n').focus();return;}if(!b){$('f-c').focus();return;}
     err('e-s','');$('go').disabled=true;$('go').textContent='Sending…';
     var note=$('f-o').value.trim(),said=[pick,note].filter(Boolean).join(': ');
