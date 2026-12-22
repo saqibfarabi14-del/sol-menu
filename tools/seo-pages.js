@@ -357,7 +357,7 @@ var bbqHtml2 = page({
 
 // ── /feedback/ ──────────────────────────────────────────────────────────────
 // Google Apps Script web app that appends each response to the Guest Feedback sheet (tools/feedback-apps-script.gs)
-var FEEDBACK_ENDPOINT = '';
+var FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwMIWGYqqI__ufUdqYLsh0deCnQnQ55noHWCMDJX5F5fmTy-6_J5tmpx5VDBg7S7EVu/exec';
 var feedbackUrl = SITE + '/feedback/';
 function scale(name, label, required) {
   var words = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
