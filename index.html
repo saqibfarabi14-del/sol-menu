@@ -185,7 +185,7 @@ nav.sc{background:rgba(8,9,13,.93);backdrop-filter:blur(16px);-webkit-backdrop-f
 .mo-panels{flex:1;position:relative;overflow:hidden;min-height:0}
 .mo-search-wrap{padding:14px 44px;border-bottom:1px solid rgba(184,149,88,.1);display:flex;align-items:center;gap:12px;flex-shrink:0}
 .mo-search{flex:1;background:transparent;border:0;outline:0;font-family:'Fraunces',serif;font-weight:300;font-size:15px;color:var(--cream);caret-color:var(--brass);cursor:auto}
-.mo-search::placeholder{color:rgba(240,230,211,.3)}
+.mo-search::placeholder{color:rgba(240,230,211,.55)}
 .mo-search-clear{background:none;border:0;color:rgba(240,230,211,.4);font-size:13px;cursor:pointer;padding:4px 8px;transition:color .2s}
 .mo-search-clear:hover{color:var(--brass)}
 .mo-search-empty{padding:60px 44px;text-align:center;font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--cm)}
@@ -386,7 +386,7 @@ section{position:relative;z-index:2}
 .ff.full{grid-column:1/-1}
 .ff label{display:block;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
 .ff input,.ff textarea,.ff select{width:100%;background:transparent;border:0;outline:0;font-family:'Fraunces',serif;font-weight:300;font-size:16px;color:var(--cream);caret-color:var(--brass);cursor:none}
-.ff input::placeholder,.ff textarea::placeholder{color:rgba(240,230,211,.15)}
+.ff input::placeholder,.ff textarea::placeholder{color:rgba(240,230,211,.55)}
 .ff select option{background:var(--inks)}
 .ff textarea{resize:none;height:52px;line-height:1.6}
 .sub-btn{width:100%;padding:16px;background:transparent;border:1px solid rgba(184,149,88,.3);color:var(--cream);font-size:9px;letter-spacing:.26em;text-transform:uppercase;cursor:none;position:relative;overflow:hidden;transition:color .3s,border-color .3s;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -624,7 +624,7 @@ footer{background:#000;border-top:1px solid rgba(184,149,88,.06);padding:64px 48
   <meta property="og:url"         content="https://soldhaka.com">
   <meta property="og:site_name"   content="SOL Restaurant">
   <meta property="og:locale"      content="en_US">
-  <meta name="twitter:card"        content="summary">
+  <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="SOL · Korean BBQ · Dhaka">
   <meta name="description"         content="SOL is a Korean BBQ and fine dining restaurant in Gulshan 2, Dhaka — premium charcoal-grilled cuts, authentic Korean cuisine, and craft hospitality. Located at Ventura Mall. Open daily 1PM–11PM, Fri 2PM–11PM.">
   <link rel="canonical" href="https://soldhaka.com/">
@@ -1603,6 +1603,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 function openMenu(){
   const mo=document.getElementById('mo');
   if(mo){ mo.classList.add('open'); document.body.style.overflow='hidden'; }
+  setTimeout(function(){revealItems(document.getElementById('grp-'+GROUPS[curGroupIdx].id));},450);
 }
 document.getElementById('open-menu').addEventListener('click',()=>{
   document.getElementById('mo').classList.add('open');
@@ -2081,6 +2082,23 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 /* ═══ FORM ═══ */
+/* Block past dates, times already gone today, and Friday slots before 2 PM (all in Dhaka time) */
+(function(){
+  var d=document.getElementById('r-dt'), t=document.getElementById('r-tm');
+  if(!d||!t) return;
+  function now(){return new Date(Date.now()+6*3600000).toISOString();}
+  function sync(){
+    var n=now(), today=n.slice(0,10), hm=n.slice(11,16);
+    d.min=today;
+    var fri=d.value&&new Date(d.value+'T00:00:00Z').getUTCDay()===5;
+    for(var i=1;i<t.options.length;i++){
+      var o=t.options[i];
+      o.disabled=!!((fri&&o.value<'14:00')||(d.value===today&&o.value<=hm));
+      if(o.disabled&&o.selected) t.selectedIndex=0;
+    }
+  }
+  d.addEventListener('change',sync); d.addEventListener('focus',sync); t.addEventListener('focus',sync); sync();
+})();
 function doSub(e){
   e.preventDefault();
   const fn  = (document.getElementById('r-fn')||{value:''}).value.trim();
@@ -2090,7 +2108,7 @@ function doSub(e){
   const gs  = (document.getElementById('r-gs')||{value:''}).value;
   const si  = (document.getElementById('r-si')||{value:''}).value.trim();
   const phone = '+8801332130070';
-  const dtFmt = dt ? new Date(dt).toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}) : '—';
+  const dtFmt = dt ? new Date(dt+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}) : '—';
   const tmFmt = tm ? (()=>{const [h,m]=tm.split(':');const hr=+h;return `${hr>12?hr-12:hr}:${m} ${hr>=12?'PM':'AM'}`;})() : '—';
   const msg = `*New Reservation Request — SOL*
 
@@ -2101,7 +2119,7 @@ function doSub(e){
 *Special Instructions:* ${si||'None'}
 
 _Sent via soldhaka.com_`;
-  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');
+  window.open('https://wa.me/'+phone.replace('+','')+'?text='+encodeURIComponent(msg),'_blank');
 }
 </script>
 

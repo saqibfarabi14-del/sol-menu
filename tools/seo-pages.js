@@ -196,7 +196,7 @@ function itemLi(it) {
   var marks = '';
   if ((it.t || []).indexOf('sig') >= 0) marks += '<span class="mark">Signature</span>';
   if ((it.t || []).indexOf('spicy') >= 0) marks += '<span class="mark">Spicy</span>';
-  return '<li><h3><span class="ko" lang="ko">' + esc(it.ko) + '</span>' + esc(it.en) + marks + '</h3>' +
+  return '<li><h3>' + (it.ko ? '<span class="ko" lang="ko">' + esc(it.ko) + '</span>' : '') + esc(it.en) + marks + '</h3>' +
     '<span class="pr">' + priceText(it.p) + '</span>' +
     (it.d ? '<p class="d">' + esc(it.d) + '</p>' : '') + '</li>';
 }
@@ -268,7 +268,7 @@ sectionOrder.forEach(function (id) {
   menuSectionsSchema.push({
     '@type': 'MenuSection', name: name,
     hasMenuItem: list.map(function (it) {
-      return { '@type': 'MenuItem', name: it.en, alternateName: it.ko + (it.rom ? ' (' + it.rom + ')' : ''), description: it.d || undefined, offers: offers(it.p) };
+      return { '@type': 'MenuItem', name: it.en, alternateName: it.ko ? it.ko + (it.rom ? ' (' + it.rom + ')' : '') : undefined, description: it.d || undefined, offers: offers(it.p) };
     })
   });
 });
