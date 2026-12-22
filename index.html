@@ -158,10 +158,10 @@ nav.sc{background:rgba(8,9,13,.93);backdrop-filter:blur(16px);-webkit-backdrop-f
 .mo-close:hover{color:var(--ink);background:var(--brass);border-color:var(--brass)}
 
 /* tab bar (groups) */
-.mo-tabs-wrap{flex-shrink:0;border-bottom:1px solid rgba(184,149,88,.09);background:var(--inks);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mo-tabs-wrap{flex-shrink:0;border-bottom:1px solid rgba(184,149,88,.09);background:var(--inks);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;scroll-behavior:auto}
 .mo-tabs-wrap::-webkit-scrollbar{height:0}
 .mo-tabs{display:flex;align-items:stretch;padding:0 36px;gap:0;min-width:max-content}
-.mo-tab{font-family:'Fraunces',serif;font-size:13px;font-weight:400;color:rgba(240,230,211,.55);background:none;border:none;border-bottom:2px solid transparent;padding:13px 20px;cursor:none;white-space:nowrap;transition:color .25s,border-color .25s;position:relative}
+.mo-tab{font-family:'Fraunces',serif;font-size:13px;font-weight:400;color:rgba(240,230,211,.55);background:none;border:none;border-bottom:2px solid transparent;padding:13px 20px;cursor:none;white-space:nowrap;transition:color .25s,border-color .25s;position:relative;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .mo-tab:hover{color:var(--cream)}
 .mo-tab.act{color:var(--blt);border-bottom-color:var(--brass)}
 .mo-tab.act::after{content:'';position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--brass)}
@@ -1302,6 +1302,16 @@ function buildMenu(){
   });
 }
 
+/* Centre the active tab inside its strip only (never scrolls the page), and never while the finger is on the strip */
+var _tabTouching=false;
+function centerActiveTab(){
+  if(_tabTouching) return;
+  var at=document.querySelector('.mo-tab.act'), wrap=document.querySelector('.mo-tabs-wrap');
+  if(!at||!wrap) return;
+  var left=at.offsetLeft-(wrap.clientWidth-at.offsetWidth)/2;
+  if(Math.abs(wrap.scrollLeft-left)<4) return;
+  wrap.scrollTo({left:Math.max(0,left),behavior:'smooth'});
+}
 function switchGroup(gi){
   if(gi===curGroupIdx)return;
   if(navigator.vibrate) navigator.vibrate(8);
@@ -1311,8 +1321,7 @@ function switchGroup(gi){
   if(oldPanel)oldPanel.classList.remove('act');
   if(newPanel){newPanel.classList.add('act');newPanel.scrollTop=0;}
   document.querySelectorAll('.mo-tab').forEach((b,i)=>b.classList.toggle('act',i===gi));
-  var activeTab=document.querySelector('.mo-tab.act');
-  if(activeTab) activeTab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  centerActiveTab();
   curGroupIdx=gi;
   curSecIdx=0;
   updateSideNav();
@@ -1510,8 +1519,12 @@ window.addEventListener('DOMContentLoaded',()=>{
   setupMenuSearch();
   setupScrollSpy();
   /* Tap feedback */
-  document.addEventListener('touchstart',function(e){var c=e.target.closest('.mcard');if(c)c.classList.add('tapping');},{passive:true});
-  document.addEventListener('touchend',function(e){var c=e.target.closest('.mcard');if(c)setTimeout(function(){c.classList.remove('tapping');},150);},{passive:true});
+  var _tapT=null,_tapC=null;
+  function _tapClear(){clearTimeout(_tapT);if(_tapC){_tapC.classList.remove('tapping');_tapC=null;}}
+  document.addEventListener('touchstart',function(e){_tapClear();var c=e.target.closest('.mcard');if(c){_tapT=setTimeout(function(){c.classList.add('tapping');_tapC=c;},90);}},{passive:true});
+  document.addEventListener('touchmove',_tapClear,{passive:true});
+  document.addEventListener('touchcancel',_tapClear,{passive:true});
+  document.addEventListener('touchend',function(){clearTimeout(_tapT);if(_tapC){var c=_tapC;_tapC=null;setTimeout(function(){c.classList.remove('tapping');},120);}},{passive:true});
   /* ── QR mode: open menu immediately if ?qr=1 ── */
   const _qs=location.search||'';if(_qs.indexOf('qr=1')!==-1){
     setTimeout(()=>{
@@ -1529,12 +1542,19 @@ window.addEventListener('DOMContentLoaded',()=>{
   var swipeEl = document.getElementById('mo');
   if(swipeEl){
     var _tsx=0, _tsy=0, _tst=0;
+    var _tsIgnore=false;
     swipeEl.addEventListener('touchstart', function(e){
+      var t=e.target;
+      _tsIgnore=!!(t.closest&&t.closest('.mo-tabs-wrap,.mo-snav,#mo-search,.mo-search,input,.mo-pn'));
+      _tabTouching=!!(t.closest&&t.closest('.mo-tabs-wrap'));
       _tsx = e.touches[0].clientX;
       _tsy = e.touches[0].clientY;
       _tst = Date.now();
     }, {passive:true});
+    swipeEl.addEventListener('touchcancel', function(){_tsIgnore=true;setTimeout(function(){_tabTouching=false;},250);}, {passive:true});
     swipeEl.addEventListener('touchend', function(e){
+      setTimeout(function(){_tabTouching=false;},250);
+      if(_tsIgnore) return;
       var dx = e.changedTouches[0].clientX - _tsx;
       var dy = e.changedTouches[0].clientY - _tsy;
       var dt = Date.now() - _tst;
@@ -1928,8 +1948,7 @@ document.querySelectorAll('.wr').forEach(el=>{
         /* Update tab highlight without triggering full switchGroup animation */
         if(gi !== curGroupIdx){
           document.querySelectorAll('.mo-tab').forEach(function(b,i){ b.classList.toggle('act',i===gi); });
-        var at=document.querySelector('.mo-tab.act');
-        if(at) at.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+        centerActiveTab();
           curGroupIdx = gi;
         }
         curSecIdx = si;
