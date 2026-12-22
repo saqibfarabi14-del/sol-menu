@@ -4,7 +4,7 @@
 
 ## Location & Hours
 - **Address:** 12th Floor, Ventura Mall, Road 103, Gulshan 2, Dhaka 1212, Bangladesh
-- **Coordinates:** 23.7937, 90.4066
+- **Coordinates:** 23.7922, 90.4162
 - **Opening Hours:**
   - Saturday–Thursday: 1:00 PM – 11:00 PM
   - Friday: 2:00 PM – 11:00 PM

@@ -99,7 +99,7 @@ var RESTAURANT_REF = {
     postalCode: '1212',
     addressCountry: 'BD'
   },
-  geo: { '@type': 'GeoCoordinates', latitude: '23.7937', longitude: '90.4066' },
+  geo: { '@type': 'GeoCoordinates', latitude: '23.7922', longitude: '90.4162' },
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Sunday'], opens: '13:00', closes: '23:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday'], opens: '14:00', closes: '23:00' }
@@ -125,7 +125,7 @@ function page(o) {
     '<meta name="description" content="' + esc(o.description) + '">\n' +
     '<link rel="canonical" href="' + o.url + '">\n' +
     '<meta name="robots" content="index, follow">\n<meta name="theme-color" content="#05060b">\n' +
-    '<meta name="geo.region" content="BD-13"><meta name="geo.placename" content="Dhaka"><meta name="geo.position" content="23.7937;90.4066"><meta name="ICBM" content="23.7937, 90.4066">\n' +
+    '<meta name="geo.region" content="BD-13"><meta name="geo.placename" content="Dhaka"><meta name="geo.position" content="23.7922;90.4162"><meta name="ICBM" content="23.7922, 90.4162">\n' +
     '<meta property="og:type" content="website"><meta property="og:site_name" content="SOL Restaurant">\n' +
     '<meta property="og:title" content="' + esc(o.title) + '"><meta property="og:description" content="' + esc(o.description) + '">\n' +
     '<meta property="og:url" content="' + o.url + '"><meta property="og:image" content="' + SITE + '/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n' +
@@ -336,7 +336,7 @@ var bbqBody = [
 
   '<div class="box"><h3>Visit SOL</h3><p class="d" style="color:var(--mute);margin-top:6px">' + esc(addressText) + '<br>' + esc(hoursText) + '</p>' +
   '<div class="btns" style="margin-top:16px"><a class="btn p" href="/#res">Reserve</a><a class="btn" href="tel:' + phone + '">Call</a>' +
-  '<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=23.7937,90.4066" rel="noopener">Directions</a></div></div>',
+  '<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=SOL+Korean+BBQ+Ventura+Mall+Dhaka&amp;query_place_id=ChIJqflFJSnHVTcRVa_i-4oSCUU" rel="noopener">Directions</a></div></div>',
   '<p class="sub" style="margin-top:28px">As featured in <a href="https://www.tbsnews.net/features/habitat/bangladeshi-craft-meets-korean-design-sol-restaurant-1326946" rel="noopener">The Business Standard</a>.</p>'
 ].join('\n');
 audit('bbq page copy', bbqBody.replace(/<[^>]+>/g, ' '));
