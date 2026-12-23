@@ -718,6 +718,7 @@ footer{background:#000;border-top:1px solid rgba(184,149,88,.06);padding:64px 48
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#05060b">
+<script src="/track.js" defer></script>
 </head>
 <body>
 <div id="grain" aria-hidden="true"></div>
@@ -2119,6 +2120,7 @@ function doSub(e){
 *Special Instructions:* ${si||'None'}
 
 _Sent via soldhaka.com_`;
+  if(window.solTrack) solTrack('Lead',{method:'whatsapp'});
   window.open('https://wa.me/'+phone.replace('+','')+'?text='+encodeURIComponent(msg),'_blank');
 }
 </script>

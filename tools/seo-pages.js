@@ -136,6 +136,7 @@ function page(o) {
     '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@graph': o.schema }) + '</script>\n' +
     '<script async src="https://www.googletagmanager.com/gtag/js?id=' + META.ga4 + '"></script>\n' +
     '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'' + META.ga4 + '\');</script>\n' +
+    '<script src="/track.js" defer></script>\n' +
     '<style>' + CSS + '</style>\n</head>\n<body>\n' +
     '<header class="top"><a href="/" class="logo" aria-label="SOL home"><img src="' + LOGO + '" alt="SOL" width="19" height="36"></a>' +
     '<nav aria-label="Main"><a href="/menu/"' + (o.active === 'menu' ? ' aria-current="page"' : '') + '>Menu</a><a href="/korean-bbq-dhaka/"' + (o.active === 'bbq' ? ' aria-current="page"' : '') + '>Korean BBQ</a><a href="/#res" class="cta">Reserve</a></nav></header>\n' +

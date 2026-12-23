@@ -139,7 +139,7 @@ body.dt .lk{margin-top:18px}
     /* text/plain keeps this a simple request, which Apps Script needs */
     fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:c.signal}).then(function(r){return r.json();}).then(function(j){
       if(!j||!j.ok) throw 0;
-      sent=true;document.body.classList.remove('dt');$('ty').textContent=score>3?'It means a lot to our team. If you have a moment, a Google review helps other guests find us.':'We’ve heard you, and our team will read every word. You’re also welcome to share your experience on Google.';
+      sent=true;if(window.solTrack) solTrack('FeedbackSent');document.body.classList.remove('dt');$('ty').textContent=score>3?'It means a lot to our team. If you have a moment, a Google review helps other guests find us.':'We’ve heard you, and our team will read every word. You’re also welcome to share your experience on Google.';
       f.hidden=true;ok.hidden=false;window.scrollTo(0,0);ok.querySelector('h2').focus({preventScroll:true});size();burst(ok.querySelector('h2'),40);
     }).catch(function(){
       $('e-s').innerHTML='That didn’t send. Your answers are still here, so please try again, or <a href="https://wa.me/8801332130070">tell us on WhatsApp</a>.';
