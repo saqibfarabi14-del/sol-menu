@@ -891,6 +891,7 @@ footer{background:#000;border-top:1px solid rgba(184,149,88,.06);padding:64px 48
     <form class="fg" onsubmit="doSub(event)" aria-label="Reservation request">
       <div class="ff reveal"><label for="r-fn">First Name</label><input type="text" id="r-fn" placeholder="First name" autocomplete="given-name" required></div>
       <div class="ff reveal"><label for="r-ln">Last Name</label><input type="text" id="r-ln" placeholder="Last name" autocomplete="family-name" required></div>
+      <div class="ff full reveal"><label for="r-ph">Phone Number</label><input type="tel" id="r-ph" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel" maxlength="24" required></div>
       <div class="ff reveal"><label for="r-dt">Date of Visit</label><input type="date" id="r-dt" required style="color-scheme:dark"></div>
       <div class="ff reveal"><label for="r-tm">Time</label>
         <select id="r-tm" required>
@@ -2083,6 +2084,17 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 /* ═══ FORM ═══ */
+/* Same rules as the feedback form: Bangladesh mobiles become +8801XXXXXXXXX, other countries need a + code. Returns '' if not valid */
+function solPhone(v){
+  v=v.replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c);}).replace(/[\s().-]/g,'').replace(/^00/,'+');
+  var m=v.match(/^(?:\+?88)?(01[3-9]\d{8})$/);
+  return m?'+88'+m[1]:(/^\+(?!880)[1-9]\d{7,14}$/.test(v)?v:'');
+}
+(function(){
+  var p=document.getElementById('r-ph'); if(!p) return;
+  function check(){p.setCustomValidity(!p.value||solPhone(p.value)?'':'Use 01712345678, or +44 7700 900123');}
+  p.addEventListener('input',check); p.addEventListener('change',check); check();
+})();
 /* Block past dates, times already gone today, and Friday slots before 2 PM (all in Dhaka time) */
 (function(){
   var d=document.getElementById('r-dt'), t=document.getElementById('r-tm');
@@ -2104,6 +2116,7 @@ function doSub(e){
   e.preventDefault();
   const fn  = (document.getElementById('r-fn')||{value:''}).value.trim();
   const ln  = (document.getElementById('r-ln')||{value:''}).value.trim();
+  const ph  = solPhone((document.getElementById('r-ph')||{value:''}).value);
   const dt  = (document.getElementById('r-dt')||{value:''}).value;
   const tm  = (document.getElementById('r-tm')||{value:''}).value;
   const gs  = (document.getElementById('r-gs')||{value:''}).value;
@@ -2114,6 +2127,7 @@ function doSub(e){
   const msg = `*New Reservation Request — SOL*
 
 *Name:* ${fn} ${ln}
+*Phone:* ${ph||'—'}
 *Date:* ${dtFmt}
 *Time:* ${tmFmt}
 *Guests:* ${gs||'—'}
