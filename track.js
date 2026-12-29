@@ -1,5 +1,5 @@
 /* Meta Pixel for soldhaka.com. The ID lives only here; leave it empty to switch tracking off.
-   Lead    = a reservation action: WhatsApp request sent, or "Call to Reserve" tapped
+   Lead    = a reservation action: WhatsApp request sent, "Call to Reserve" tapped, or "Message us on WhatsApp" tapped
    Contact = any other phone or WhatsApp tap
    Never pass names, phone numbers or other guest details to fbq(). */
 (function(){
@@ -20,6 +20,7 @@
     var h=a.getAttribute('href')||'';
     if(a.id==='open-menu') solTrack('ViewContent',{content_name:'Menu'});
     else if(a.classList.contains('res-call-btn')) solTrack('Lead',{method:'call'});
+    else if(a.classList.contains('res-chat-btn')) solTrack('Lead',{method:'whatsapp_chat'});
     else if(/^tel:/.test(h)) solTrack('Contact',{method:'call'});
     else if(/wa\.me\//.test(h)) solTrack('Contact',{method:'whatsapp'});
   },true);
